@@ -83,6 +83,7 @@ The notation helps with precise reasoning. The main notation symbol is followed 
 | J      | := size of a collection               |
 
 The following examples use common abbreviations:
+
 | examples       | explanation                                     |
 |----------------|-------------------------------------------------|
 | k2             | simulation time after two steps: k0 to k1 to k2 |
