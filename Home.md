@@ -114,7 +114,7 @@ The figure indicates the sign for the two flow directions and stays the same reg
 
 The simulation time is discrete and progresses in `K` steps at a `kclock` step size, which multiplied results in `K · kclock `simulated time. The integer counter k ∈ [0; K − 1] has the current time and is used in formulas to indicate the time at k ktime. The float `kclock` stores the seconds (or any other unit m/h/d) to connect the simulation time to clock time. Increasing it reduces the time resolution, which is described in the figure.
 
-<img src="https://github.com/simulator0/SIML/blob/master/wiki_images/time_line.png" alt="time_line" width="40%"/>
+<img src="https://github.com/simulator0/SIML/blob/master/wiki_images/time_line.png" alt="time_line" width="45%"/>
 
 The values `K` and `kclock` are to be set before calling `simulation_init`.
 
@@ -140,38 +140,38 @@ There are currently 4 resource types available, sufficient to build photovoltaic
 The functionality is annotated in the template (no code duplication). The constructors are called as follwed:
 ```Python
 TimeSeries(r=1, ct='ld', cord1=10, cord2=11) 
-            |        |        |        |y-coordinate
-            |        |        |x-coordinate
-            |        |resource category this object specializes in                        
-            |resource identifier, arbitrary int (but unique across R)            
+         # |        |        |        |y-coordinate
+         # |        |        |x-coordinate
+         # |        |resource category this object specializes in                        
+         # |resource identifier, arbitrary int (but unique across R)            
 
 Control(r=0, ct='ctrl', cord1=0, cord2=510)
-        |        |        |        |y-coordinate
-        |        |        |x-coordinate
-        |        |resource category this time control alias 'ctrl'            
-        |resource identifier, arbitrary int (but unique across R)    
+      # |        |        |        |y-coordinate
+      # |        |        |x-coordinate
+      # |        |resource category this time control alias 'ctrl'            
+      # |resource identifier, arbitrary int (but unique across R)    
 
 BatteryRPL(r=2, ct='es', cord1=x, cord2=y,\
-                    |resource category of type battery
+       #         |resource category of type battery
            pivot_soc_dch=0.1,\
-            |if the SOC undercuts 10% of maximum capacity, the battery refuses discharge.
-            |   this is helpful for e.g. SOC reservation 
+       #    |if the SOC undercuts 10% of maximum capacity, the battery refuses discharge.
+       #    |   this is helpful for e.g. SOC reservation 
 
            E_soc=piv*E_soc_max, E_soc_max=E_soc_max*(1-piv),\
-            |initial SOC         |capacity maximum
+       #    |initial SOC         |capacity maximum
 
            P_ch_const=ch, P_dch_const=dch, pct_dch_idle=tmp, eff_rt=0.95)
-               |                |                |                    |round-trip efficiency
-               |                |                |percent self-discharge per kclock on idle**
-               |                |maximum discharge power
-               |maximum charging power
+       #    |                |                |                    |round-trip efficiency
+       #    |                |                |percent self-discharge per kclock on idle**
+       #    |                |maximum discharge power
+       #    |maximum charging power
 
 Inverter(r=3, ct='inv', cord1=50, cord2=60, P_nom=3500, CC=popt)
-         |    |           |x         |y       |           |efficiency curve parameters***
-         |    |                               |optional nominal inverter efficiency     
-         |    |                               |if enforced the inverter throws if higher 
-         |    |category 'inv' indicating inverter             
-         |unique resource index               
+      #  |    |           |x         |y       |           |efficiency curve parameters***
+      #  |    |                               |optional nominal inverter efficiency     
+      #  |    |                               |if enforced the inverter throws if higher 
+      #  |    |category 'inv' indicating inverter             
+      #  |unique resource index               
 ```
 
 ** The value `tmp` is the percentage [0;1] to reduce the SOC by each time step. You can calculate it empirically by `tmp = 1-(95/100)**(1/(K))` (e.g. 5% self-discharge over the simulated time K*kclock) and verify it by 
@@ -182,7 +182,7 @@ for k in range(K):
 ```
 ---
 
-***  Three parameters curve-fit directly from the efficiency values of your inverter by. The efficiency curve looks like depicted in the figure below.
+***  The three parameters can be curve-fit directly from the efficiency values of your inverter by. The efficiency curve looks like depicted in the figure below.
 ```Python
 def func(x, a, b, c):
     return a*x / (b-x) + c*x
