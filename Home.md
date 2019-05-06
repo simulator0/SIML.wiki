@@ -102,6 +102,24 @@ The structure of the framework can be outlined as follows:
 ```
 
 
-# Exchanges
+# Debug
+
+The `IPython.core.debugger` supports the standard interactive python debugger commands, e.g. breakpoints import set_trace#for ipdb
+
+Inline-style: 
+![alt text](https://github.com/adam-p/markdown-here/raw/master/src/common/images/icon48.png "Logo Title Text 1")
+
+
+![alt text](https://github.com/nblock/pdb-cheatsheet/releases/download/v1.2/pdb-cheatsheet.png "cheatsheet")
+
+
+VERBOSE = 0
+# control verbose level of simulation_load/store/init/run()
+#     0:= silent
+#     1:= stringify each resource each step
+#     2:= 1 with repr() instead of str()
+
 
 The ccxt library currently supports the following 135 cryptocurrency exchange markets and trading APIs:
+
+# License
