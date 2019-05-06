@@ -9,45 +9,6 @@ The core simulator consists of 300 lines python incorporating the base class to
 derive custom resources from. The structure of the framework can be outlined as follows:
 
 ```
-+-----------------------------------------------------------------------+
-|      __  ____      _ ___  ________                                    |
-|     /  |/  (_)__  (_) _ \/ __/ __/                                    |
-|    / /|_/ / / _ \/ / // / _/_\ \                                      |
-|   /_/  /_/_/_//_/_/____/___/___/                                      |
-+-----------------------------------------------------------------------+
-|	generate test data                                                  |
-|  		sample_recs	        generate rectangular pattern/profile        |
-|  		sample_sinus	       generate waveform pattern/profile        |
-|	query                                                               |
-|  		get_rss	            access helper to return resource objects    |
-|  		get_power	          access helper to aggregate resource power |
-|  		get_power_grp	      aggregates the power of a peer/collection |
-|	parameter                                                           |
-|  		get_param	          calculatesht chosen parameter             |
-|  		get_params          calculatetime+series parameter              |
-|	time rollbacks                                                      |
-|	  	jump_back	          rollback time/logs to previous state      |
-|	general                                                             |
-|	  	simulation_init	    generates data model / init. resources      |
-|	  	simulation_run	     start the simulation                       |
-|	store and load                                                      |
-|  		simulation_store    store the simulation results (mdata)        |
-|  		simulation_load	    load the simulation results into the model  |
-|	plot                                                                |
-|  		plot_cords	plots    resources by their coordinates             |
-|  		plot_logs	plots     one log per given resource                |
-|  		plot_bar	plots      multiple data series (pyplot wrap)       |
-|	conversion helpers                                                  |
-|  		to_kWh              con^ert Ws to kWh                           |
-|  		to_Ws               convert kWh to Ws                           |
-|  		arc_to_deg          convert radians to great circle distance    |
-|  		deg_to_arc          convert the reverse                         |
-|  		latlon_to_xyz       convert angluar to cartesian                |
-|  		xyz_to_latlon	      convert reverse                           |
-|  		gen_coords          generate random coordinate batch            |
-|  		center_point        calculate median center of point cloud      |
-+-----------------------------------------------------------------------+
-```
 +-----------------------------------------------------------------------------+
 |      __  ____      _ ___  ________                                          |
 |     /  |/  (_)__  (_) _ \/ __/ __/                                          |
