@@ -50,7 +50,7 @@ The core simulator consists of 300 lines python incorporating the base class to 
 
 # Install
 
-There are no installation requirements beside a functional [jupyter notebook](https://jupyter-notebook.readthedocs.io/en/stable/) based on python3.  
+There are no installation requirements beside a functional [jupyter notebook](https://jupyter.readthedocs.io/en/latest/install.html) based on python3.  
 
 Then start juptyer and eventually open the template or review the examples.
 
@@ -104,7 +104,7 @@ The following examples use common abbreviations:
 
 The sign convention for flow is uniform throughout the system. The default units are watt, seconds or wattseconds (if not stated otherwise).
 
-![sign_conv](https://github.com/simulator0/SIML/blob/master/imgs/sign_conv.png)
+![sign_conv](https://github.com/simulator0/SIML/blob/master/wiki_images/sign_conv.png)
 
 The figure indicates the sign for the two flow directions and stays the same regardless of external or internal flow. Energy flow into the system is counted positive and energy flow reducing the energy amount is counted negative. Loss is always negative, since it reduces the system’s energy.
 
@@ -113,7 +113,7 @@ The figure indicates the sign for the two flow directions and stays the same reg
 
 The simulation time is discrete and progresses in `K` steps at a `kclock` step size, which multiplied results in `K · kclock `simulated time. The integer counter k ∈ [0; K − 1] has the current time and is used in formulas to indicate the time at k ktime. The float `kclock` stores the seconds (or any other unit m/h/d) to connect the simulation time to clock time. Increasing it reduces the time resolution, which is described in the figure.
 
-![time_line](https://github.com/simulator0/SIML/blob/master/imgs/time_line.png)
+![time_line](https://github.com/simulator0/SIML/blob/master/wiki_images/time_line.png)
 
 The values `K` and `kclock` are to be set before calling `simulation_init`.
 
@@ -122,7 +122,7 @@ The values `K` and `kclock` are to be set before calling `simulation_init`.
 
 The resources form the basic building block of the community and can be aggregated  into sets to query for common parameters, either after or during simulation control. 
 
-![sets](https://github.com/simulator0/SIML/blob/master/imgs/sets.png)
+![sets](https://github.com/simulator0/SIML/blob/master/wiki_images/sets.png)
 
 The `magg` aggregates the resources into collections with j being the positional index of the subset. In this case there are two sets (yellow and red). While the yellow set has only one subset, the red set has two subsets, namely j0 and j1 of this respective set, eg households `hh`.
 
@@ -193,7 +193,7 @@ popt, pcov = curve_fit(func, xdata, ydata)
 ```
 The efficiency curve looks like:
 
-![inv_c](https://github.com/simulator0/SIML/blob/master/imgs/inv_c.png)
+![inv_c](https://github.com/simulator0/SIML/blob/master/wiki_images/inv_c.png)
 
 
 		
