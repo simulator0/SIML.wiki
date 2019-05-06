@@ -5,11 +5,11 @@
 - [Sign convention](https://github.com/simulator0/SIML/wiki/Home#Sign-convention)
 - [Time model](https://github.com/simulator0/SIML/wiki/Home#Time-model)
 - [Resource models](https://github.com/simulator0/SIML/wiki/Home#Resource-models)
-  - [TimeSeries]()
-  - [Control](
-  - [Battery]()
-  - [Inverter]()
-  - [Building new model]()
+  - TimeSeries
+  - Control
+  - Battery
+  - Inverter
+  - Building new model
 - [Examples](https://github.com/simulator0/SIML/wiki/Home#Examples)
 - [Debug](https://github.com/simulator0/SIML/wiki/Home#Debug)
 - [License](https://github.com/simulator0/SIML/wiki/Home#License)
