@@ -114,7 +114,7 @@ The figure indicates the sign for the two flow directions and stays the same reg
 
 The simulation time is discrete and progresses in `K` steps at a `kclock` step size, which multiplied results in `K · kclock `simulated time. The integer counter k ∈ [0; K − 1] has the current time and is used in formulas to indicate the time at k ktime. The float `kclock` stores the seconds (or any other unit m/h/d) to connect the simulation time to clock time. Increasing it reduces the time resolution, which is described in the figure.
 
-<img src="https://github.com/simulator0/SIML/blob/master/wiki_images/time_line.png" alt="time_line" width="80%"/>
+<img src="https://github.com/simulator0/SIML/blob/master/wiki_images/time_line.png" alt="time_line" width="40%"/>
 
 The values `K` and `kclock` are to be set before calling `simulation_init`.
 
@@ -123,7 +123,7 @@ The values `K` and `kclock` are to be set before calling `simulation_init`.
 
 The resources form the basic building block of the community and can be aggregated  into sets to query for common parameters, either after or during simulation control. 
 
-<img src="https://github.com/simulator0/SIML/blob/master/wiki_images/sets.png" alt="sets" width="80%"/>
+<img src="https://github.com/simulator0/SIML/blob/master/wiki_images/sets.png" alt="sets" width="40%"/>
 
 The `magg` aggregates the resources into collections with j being the positional index of the subset. In this case there are two sets (yellow and red). While the yellow set has only one subset, the red set has two subsets, namely j0 and j1 of this respective set, eg households `hh`.
 
@@ -140,51 +140,51 @@ There are currently 4 resource types available, sufficient to build photovoltaic
 The functionality is annotated in the template (no code duplication). The constructors are called as follwed:
 ```Python
 TimeSeries(r=1, ct='ld', cord1=10, cord2=11) 
-			|		|		|		|y-coordinate
-			|		|		|x-coordinate
-			|		|resource category this object specializes in						
-			|resource identifier, arbitrary int (but unique across R)			
+            |        |        |        |y-coordinate
+            |        |        |x-coordinate
+            |        |resource category this object specializes in                        
+            |resource identifier, arbitrary int (but unique across R)            
 
 Control(r=0, ct='ctrl', cord1=0, cord2=510)
-		|		|		|		|y-coordinate
-		|		|		|x-coordinate
-		|		|resource category this time control alias 'ctrl'			
-		|resource identifier, arbitrary int (but unique across R)	
+        |        |        |        |y-coordinate
+        |        |        |x-coordinate
+        |        |resource category this time control alias 'ctrl'            
+        |resource identifier, arbitrary int (but unique across R)    
 
 BatteryRPL(r=2, ct='es', cord1=x, cord2=y,\
-					|resource category of type battery
-		   pivot_soc_dch=0.1,\
-		    |if the SOC undercuts 10% of maximum capacity, the battery refuses discharge.
-			|   this is helpful for e.g. SOC reservation 
+                    |resource category of type battery
+           pivot_soc_dch=0.1,\
+            |if the SOC undercuts 10% of maximum capacity, the battery refuses discharge.
+            |   this is helpful for e.g. SOC reservation 
 
-		   E_soc=piv*E_soc_max, E_soc_max=E_soc_max*(1-piv),\
-		    |initial SOC         |capacity maximum
+           E_soc=piv*E_soc_max, E_soc_max=E_soc_max*(1-piv),\
+            |initial SOC         |capacity maximum
 
-		   P_ch_const=ch, P_dch_const=dch, pct_dch_idle=tmp, eff_rt=0.95)
-		   	|				|				|					|round-trip efficiency
-			|				|				|percent self-discharge per kclock on idle**
-			|				|maximum discharge power
-			|maximum charging power
+           P_ch_const=ch, P_dch_const=dch, pct_dch_idle=tmp, eff_rt=0.95)
+               |                |                |                    |round-trip efficiency
+               |                |                |percent self-discharge per kclock on idle**
+               |                |maximum discharge power
+               |maximum charging power
 
 Inverter(r=3, ct='inv', cord1=50, cord2=60, P_nom=3500, CC=popt)
-		 |    |           |x         |y       |           |efficiency curve parameters***
-		 |    |                               |optional nominal inverter efficiency     
-		 |    |                               |if enforced the inverter throws if higher 
-		 |    |category 'inv' indicating inverter             
-		 |unique resource index              
+         |    |           |x         |y       |           |efficiency curve parameters***
+         |    |                               |optional nominal inverter efficiency     
+         |    |                               |if enforced the inverter throws if higher 
+         |    |category 'inv' indicating inverter             
+         |unique resource index               
 ```
 
-** The value `tmp` is the percentage [0;1] to reduce the SOC by each time step. You can calculate it empirically by `tmp = 1-(95/100)**(1/(K))` (e.g. 5% self-discharge over the simulated time K*kclock) and verify it by 
+** 
 ```Python
+#The value `tmp` is the percentage [0;1] to reduce the SOC by each time step. You can calculate it empirically by `tmp = 1-(95/100)**(1/(K))` (e.g. 5% self-discharge over the simulated time K*kclock) and verify it by 
 soc = -10 #kWh
 for k in range(K):
     soc = soc * (1 - tmp)
 ```
-There is an example below.
 
-
-*** Three parameters curve-fit directly from the efficiency values of your inverter by:
+*** 
 ```Python
+#Three parameters curve-fit directly from the efficiency values of your inverter by:
 def func(x, a, b, c):
     return a*x / (b-x) + c*x
 xdata = np.array([0, 10, 100, 1000, 2000, 5000, 1e4])
@@ -194,7 +194,7 @@ popt, pcov = curve_fit(func, xdata, ydata)
 ```
 The efficiency curve looks like:
 
-<img src="https://github.com/simulator0/SIML/blob/master/wiki_images/inv_c.png" alt="inv_c" width="80%"/>
+<img src="https://github.com/simulator0/SIML/blob/master/wiki_images/inv_c.png" alt="inv_c" width="100%"/>
 		
 ## Building a new model
 
@@ -209,6 +209,7 @@ The following examples are common scenarios and solved in the template.
 ## Scenario 1
 
 The energy residual of one household is logged over one day. The household has only one resource, the load profile. It shows how to query within the control and ensure energy conservation. The resulting log is visualized. Layout:
+```
 	+----------+
 	|   GRID   |
 	|    ^     |
@@ -216,10 +217,12 @@ The energy residual of one household is logged over one day. The household has o
 	|    v     |
 	|   LD     |
 	+----------+
+```
 
 ## Scenario 2 
 
 One household self-charges his battery to achieve maximum self-consumption on its PV system. Layout:
+```
 	+--------------------+
 	|             GRID   |
 	|              |     |
@@ -227,10 +230,12 @@ One household self-charges his battery to achieve maximum self-consumption on it
 	|              v     |
 	|             LD     |
 	+--------------------+
+```
 
 ## Scenario 3
 
 Two photovoltaic-installed households have read the benefits of complementing residual energy profiles. They agree to share the photovoltaic output and hope to be self-sufficient on just one battery shared for collective use over the grid. They try to balance out supply and demand for maximum SSR and SCR. Layout:
+```
 	+-----------------------------------------+
 	|                                         |
 	|                 +----------------+GRID  |
@@ -239,7 +244,7 @@ Two photovoltaic-installed households have read the benefits of complementing re
 	|               v                  v      |
 	|              LD                 LD      |
 	+-----------------------------------------+
-
+```
 
 # Debug
 
