@@ -4,8 +4,7 @@ The simulator Minimalistic-Distribution-Energy-Simulator (DES) is a lightweight 
 
 Communities are built bottom up as a collection of resource sets/subsets to enable modular and customizable simulation setups. The entire framework resides within a jupyter notebook, offering a template to start modeling right away.  
 
-The core simulator consists of 300 lines python incorporating the base class to
-derive custom resources from. The structure of the framework can be outlined as follows:  
+The core simulator consists of 300 lines python incorporating the base class to derive custom resources from. The structure of the framework can be outlined as follows:  
 
 ```
 +-----------------------------------------------------------------------------+
@@ -51,8 +50,7 @@ derive custom resources from. The structure of the framework can be outlined as 
 
 # Install
 
-There are no installation requirements beside a functional [jupyter notebook](https://jupyter-notebook.readthedocs.io/en/stable/
-) based on python3.
+There are no installation requirements beside a functional [jupyter notebook](https://jupyter-notebook.readthedocs.io/en/stable/) based on python3.  
 
 Then start juptyer and eventually open the template or review the examples.
 
@@ -72,8 +70,7 @@ The details are part of the following sections.
 
 # Notation
 
-The notation helps with precise reasoning. The main notation symbol is followed by non-ordered subscripts (if at all). There is no prefix or superscript
-emphasizing readability, especially important in plain text, e.g. source code.
+The notation helps with precise reasoning. The main notation symbol is followed by non-ordered subscripts (if at all). There is no prefix or superscript emphasizing readability, especially important in plain text, e.g. source code.
 
 | script | explanation                           |
 |--------|---------------------------------------|
@@ -112,7 +109,7 @@ The sign convention for flow is uniform throughout the system. The default units
 The figure indicates the sign for the two flow directions and stays the same regardless of external or internal flow. Energy flow into the system is counted positive and energy flow reducing the energy amount is counted negative. Loss is always negative, since it reduces the system’s energy.
 
 
-# Time-model
+# Time model
 
 The simulation time is discrete and progresses in `K` steps at a `kclock` step size, which multiplied results in `K · kclock `simulated time. The integer counter k ∈ [0; K − 1] has the current time and is used in formulas to indicate the time at k ktime. The float `kclock` stores the seconds (or any other unit m/h/d) to connect the simulation time to clock time. Increasing it reduces the time resolution, which is described in the figure.
 
@@ -121,7 +118,7 @@ The simulation time is discrete and progresses in `K` steps at a `kclock` step s
 The values `K` and `kclock` are to be set before calling `simulation_init`.
 
 
-# Resource-models
+# Resource models
 
 The resources form the basic building block of the community and can be aggregated  into sets to query for common parameters, either after or during simulation control. 
 
@@ -247,10 +244,7 @@ Two photovoltaic-installed households have read the benefits of complementing re
 
 # Debug
 
-The `IPython.core.debugger` supports the standard interactive python debugger [commands](https://appletree.or.kr/quick_reference_cards/Python/Python%20Debugger%20Cheatsheet.pdf)
-(breakpoints etc.). Place `set_trace()` in the executed code and the simulator drops to shell. 
-
-![cs](https://github.com/simulator0/SIML/blob/master/imgs/pdb_cs.png)
+The `IPython.core.debugger` supports the standard interactive python debugger [commands](https://appletree.or.kr/quick_reference_cards/Python/Python%20Debugger%20Cheatsheet.pdf) (breakpoints etc.). Place `set_trace()` in the executed code and the simulator drops to shell.  
 
 Set the `VERBOSE` flag and the JPN prints resource internals depending on the level.
 
