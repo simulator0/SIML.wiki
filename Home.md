@@ -1,12 +1,11 @@
 # Overview
 
-The simulator Minimalistic-Distribution-Energy-Simulator (DES) is a lightweight
-framework to run resource objects in lockstep on. It allows for synchronized time
-progress on arbitrary resource sets and incorporates queries to ease control and
-post-processing. Communities are built bottom up as a collection of resource sets/subsets to enable modular and customizable simulation setups. The entire framework resides within a jupyter notebook, offering a template to start modeling right away.
+The simulator Minimalistic-Distribution-Energy-Simulator (DES) is a lightweight framework to run resource objects in lockstep on. It allows for synchronized time progress on arbitrary resource sets and incorporates queries to ease control and post-processing.  
+
+Communities are built bottom up as a collection of resource sets/subsets to enable modular and customizable simulation setups. The entire framework resides within a jupyter notebook, offering a template to start modeling right away.  
 
 The core simulator consists of 300 lines python incorporating the base class to
-derive custom resources from. The structure of the framework can be outlined as follows:
+derive custom resources from. The structure of the framework can be outlined as follows:  
 
 ```
 +-----------------------------------------------------------------------------+
@@ -104,7 +103,7 @@ The following examples use common abbreviations:
 | E_k10:20       | energy sum over 10 kspan from k [10;19]         |
 
 
-# Sign-convention
+# Sign convention
 
 The sign convention for flow is uniform throughout the system. The default units are watt, seconds or wattseconds (if not stated otherwise).
 
