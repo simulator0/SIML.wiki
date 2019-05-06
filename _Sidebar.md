@@ -2,7 +2,7 @@
 - [Install](https://github.com/simulator0/SIML/wiki/Home#Install)
 - [Workflow](https://github.com/simulator0/SIML/wiki/Home#Workflow)
 - [Notation](https://github.com/simulator0/SIML/wiki/Home#Notation)
-- [Sign convention](https://github.com/simulator0/SIML/wiki/Home#Sign convention)
+- [Sign convention](https://github.com/simulator0/SIML/wiki/Home#Sign\ convention)
 - [Time model]()
 - [Available resources]()
   - [TimeSeries](https://github.com/ccxt/ccxt/wiki/Manual#exchange-structure)
