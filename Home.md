@@ -7,46 +7,46 @@ post-processing. Communities are built bottom up as a collection of resource set
 
 The core simulator consists of 300 lines python incorporating the base class to
 derive custom resources from. The structure of the framework can be outlined as follows:
-```
-+-------------------------------------------------------------------+
-|      __  ____      _ ___  ________                                |
-|     /  |/  (_)__  (_) _ \/ __/ __/                                |
-|    / /|_/ / / _ \/ / // / _/_\ \                                  |
-|   /_/  /_/_/_//_/_/____/___/___/                                  |
-+-------------------------------------------------------------------+
-|	generate test data                                                |
-|  		sample_recs	        generate rectangular pattern/profile       |
-|  		sample_sinus	       generate waveform pattern/profile          |
-|	query                                                             |
-|  		get_rss	            access helper to return resource objects   |
-|  		get_power	          access helper to aggregate resource power  |
-|  		get_power_grp	      aggregates the power of a peer/collection  |
-|	parameter                                                         |
-|  		get_param	          calculatesht chosen parameter              |
-|  		get_params          calculatetime+series parameter             |
-|	time rollbacks                                                    |
-|	  	jump_back	          rollback time/logs to previous state       |
-|	general                                                           |
-|	  	simulation_init	    generates data model / init. resources     |
-|	  	simulation_run	     start the simulation                       |
-|	store and load                                                    |
-|  		simulation_store    store the simulation results (mdata)       |
-|  		simulation_load	    load the simulation results into the model |
-|	plot                                                              |
-|  		plot_cords	plots    resources by their coordinates             |
-|  		plot_logs	plots     one log per given resource                 |
-|  		plot_bar	plots      multiple data series (pyplot wrap)         |
-|	conversion helpers                                                |
-|  		to_kWh              con^ert Ws to kWh                          |
-|  		to_Ws               convert kWh to Ws                          |
-|  		arc_to_deg          convert radians to great circle distance   |
-|  		deg_to_arc          convert the reverse                        |
-|  		latlon_to_xyz       convert angluar to cartesian               |
-|  		xyz_to_latlon	      convert reverse                            |
-|  		gen_coords          generate random coordinate batch           |
-|  		center_point        calculate median center of point cloud     |
-+-------------------------------------------------------------------+
 
+```
++-----------------------------------------------------------------------+
+|      __  ____      _ ___  ________                                    |
+|     /  |/  (_)__  (_) _ \/ __/ __/                                    |
+|    / /|_/ / / _ \/ / // / _/_\ \                                      |
+|   /_/  /_/_/_//_/_/____/___/___/                                      |
++-----------------------------------------------------------------------+
+|	generate test data                                                  |
+|  		sample_recs	        generate rectangular pattern/profile        |
+|  		sample_sinus	       generate waveform pattern/profile        |
+|	query                                                               |
+|  		get_rss	            access helper to return resource objects    |
+|  		get_power	          access helper to aggregate resource power |
+|  		get_power_grp	      aggregates the power of a peer/collection |
+|	parameter                                                           |
+|  		get_param	          calculatesht chosen parameter             |
+|  		get_params          calculatetime+series parameter              |
+|	time rollbacks                                                      |
+|	  	jump_back	          rollback time/logs to previous state      |
+|	general                                                             |
+|	  	simulation_init	    generates data model / init. resources      |
+|	  	simulation_run	     start the simulation                       |
+|	store and load                                                      |
+|  		simulation_store    store the simulation results (mdata)        |
+|  		simulation_load	    load the simulation results into the model  |
+|	plot                                                                |
+|  		plot_cords	plots    resources by their coordinates             |
+|  		plot_logs	plots     one log per given resource                |
+|  		plot_bar	plots      multiple data series (pyplot wrap)       |
+|	conversion helpers                                                  |
+|  		to_kWh              con^ert Ws to kWh                           |
+|  		to_Ws               convert kWh to Ws                           |
+|  		arc_to_deg          convert radians to great circle distance    |
+|  		deg_to_arc          convert the reverse                         |
+|  		latlon_to_xyz       convert angluar to cartesian                |
+|  		xyz_to_latlon	      convert reverse                           |
+|  		gen_coords          generate random coordinate batch            |
+|  		center_point        calculate median center of point cloud      |
++-----------------------------------------------------------------------+
 ```
 
 
@@ -85,10 +85,8 @@ emphasizing readability, especially important in plain text, e.g. source code.
 | R      | := total number of resources          |
 | j      | := entity index inside a collection   |
 | J      | := size of a collection               |
-|        |                                       |
 
-The following examples use common abbreviations.
-
+The following examples use common abbreviations:
 | examples       | explanation                                     |
 |----------------|-------------------------------------------------|
 | k2             | simulation time after two steps: k0 to k1 to k2 |
@@ -104,7 +102,6 @@ The following examples use common abbreviations.
 | P_r0,k1        | power of resource r0 at 1 ktime                 |
 | P_R            | total power of all devices                      |
 | E_k10:20       | energy sum over 10 kspan from k [10;19]         |
-|                |                                                 |
 
 
 # Sign convention
@@ -144,7 +141,7 @@ There are currently 4 resource types available, sufficient to build photovoltaic
 - Inverter 
 
 The functionality is annotated in the template (no code duplication). The constructors are called as follwed:
-```
+```Python
 TimeSeries(r=1, ct='ld', cord1=10, cord2=11) 
 			|		|		|		|y-coordinate
 			|		|		|x-coordinate
@@ -181,7 +178,7 @@ Inverter(r=3, ct='inv', cord1=50, cord2=60, P_nom=3500, CC=popt)
 ```
 
 ** The value `tmp` is the percentage [0;1] to reduce the SOC by each time step. You can calculate it empirically by `tmp = 1-(95/100)**(1/(K))` (e.g. 5% self-discharge over the simulated time K*kclock) and verify it by 
-```
+```Python
 soc = -10 #kWh
 for k in range(K):
     soc = soc * (1 - tmp)
@@ -190,7 +187,7 @@ There is an example below.
 
 
 *** Three parameters curve-fit directly from the efficiency values of your inverter by:
-```
+```Python
 def func(x, a, b, c):
     return a*x / (b-x) + c*x
 xdata = np.array([0, 10, 100, 1000, 2000, 5000, 1e4])
@@ -212,21 +209,41 @@ To request a log, add your title to the `log_titles` tuple and call it by index,
 
 
 # Examples
-The following examples are common scenarios. They are implemented in the template.
+The following examples are common scenarios and solved in the template.
 
 ## Scenario 1
 
-The energy residual of one household is logged over one day. The household has only one resource, the load profile. It shows how to query within the control and ensure energy conservation. The resulting log is visualized.
+The energy residual of one household is logged over one day. The household has only one resource, the load profile. It shows how to query within the control and ensure energy conservation. The resulting log is visualized. Layout:
+	+----------+
+	|   GRID   |
+	|    ^     |
+	|    |     |
+	|    v     |
+	|   LD     |
+	+----------+
 
-![sc1](https://github.com/simulator0/SIML/blob/master/imgs/sc1.png)
+## Scenario 2 
 
-## Scenario 2
-	one household load,pv,es and self charges
-
+One household self-charges his battery to achieve maximum self-consumption on its PV system. Layout:
+	+--------------------+
+	|             GRID   |
+	|              |     |
+	|PV+-->INV+--->x<->ES|
+	|              v     |
+	|             LD     |
+	+--------------------+
 
 ## Scenario 3
-	two households load,pv and one battery
 
+Two photovoltaic-installed households have read the benefits of complementing residual energy profiles. They agree to share the photovoltaic output and hope to be self-sufficient on just one battery shared for collective use over the grid. They try to balance out supply and demand for maximum SSR and SCR. Layout:
+	+-----------------------------------------+
+	|                                         |
+	|                 +----------------+GRID  |
+	|                 |                |      |
+	| PV+-->INV+----+-+  PV+-->INV+--->x<->ES |
+	|               v                  v      |
+	|              LD                 LD      |
+	+-----------------------------------------+
 
 
 # Debug
@@ -245,51 +262,38 @@ VERBOSE = 0 # control verbose level of simulation_load/store/init/run()
 #     2:= 1 with repr() instead of str()
 ```
 
-1. Lightweight, open-source in object-oriented python + numpy
-   - portable code base and no installation (except JPN)
-   - browser GUI, wrapping the kernel to selectively do runs and plots
-   - open source MIT license
-2. Fully customizable resource models
-   - base class to build custom resources/controls (low-level + queries)
-   - predefined key figures e.g. SSR,SCR in time-series or total
-   - aggregator model to build/query collections of any height
-   - time model allows for variable simulation length/resolution
-3. Object-oriented despite separation of function and data.
-   - direct post-processing of in memory data
-   - data model allows for direct slicing/indexing/aggregating
-
-
 # License
 
-    MIT License
+```
+MIT License
 
-    Copyright (c) 2019
-		-----BEGIN PUBLIC KEY-----
-		MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtAgeP1hhQHBHPICTc2ho
-		vJFNXA2qtf0HjuXXV7i+imaN7RI4hUPQMo4nNCYjeiD3vzAdBTtWRQrI2ONmiFTk
-		ntAuD0Mg03q+mj/88aawnZbtXBF4QM5sYClInIuW23uhSq17SseWCXtEhmHtz155
-		4LllN4FBC11/R0shrAvFH4dAn2sM8PBg+FGze2wUaJbEl2rLe+qoek10krbSrpUP
-		VXCsyVyicR1IaOhldH4I8zpvB6CSPzOkzhQhbxRhxvKwN7kaVlzVGg2u3ccgffHP
-		dldIk2D14rz0hJ0Ix1qheAQW/+2haBP/lbwW2iLtiyC47sVeDbCpd66Zi9lKDUe4
-		nwIDAQAB
-		-----END PUBLIC KEY-----
+Copyright (c) 2019
+	-----BEGIN PUBLIC KEY-----
+	MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtAgeP1hhQHBHPICTc2ho
+	vJFNXA2qtf0HjuXXV7i+imaN7RI4hUPQMo4nNCYjeiD3vzAdBTtWRQrI2ONmiFTk
+	ntAuD0Mg03q+mj/88aawnZbtXBF4QM5sYClInIuW23uhSq17SseWCXtEhmHtz155
+	4LllN4FBC11/R0shrAvFH4dAn2sM8PBg+FGze2wUaJbEl2rLe+qoek10krbSrpUP
+	VXCsyVyicR1IaOhldH4I8zpvB6CSPzOkzhQhbxRhxvKwN7kaVlzVGg2u3ccgffHP
+	dldIk2D14rz0hJ0Ix1qheAQW/+2haBP/lbwW2iLtiyC47sVeDbCpd66Zi9lKDUe4
+	nwIDAQAB
+	-----END PUBLIC KEY-----
 
-    Permission is hereby granted, free of charge, to any person obtaining a copy
-    of this software and associated documentation files (the "Software"), to deal
-    in the Software without restriction, including without limitation the rights
-    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-    copies of the Software, and to permit persons to whom the Software is
-    furnished to do so, subject to the following conditions:
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-    The above copyright notice and this permission notice shall be included in all
-    copies or substantial portions of the Software.
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
-    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-    SOFTWARE.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
 
-
+```
