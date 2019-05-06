@@ -48,6 +48,45 @@ derive custom resources from. The structure of the framework can be outlined as 
 |  		center_point        calculate median center of point cloud      |
 +-----------------------------------------------------------------------+
 ```
++-----------------------------------------------------------------------------+
+|      __  ____      _ ___  ________                                          |
+|     /  |/  (_)__  (_) _ \/ __/ __/                                          |
+|    / /|_/ / / _ \/ / // / _/_\ \                                            |
+|   /_/  /_/_/_//_/_/____/___/___/                                            |
++-----------------------------------------------------------------------------+
+|    generate test data                                                       |
+|          sample_recs            generate rectangular pattern/profile        |
+|          sample_sinus           generate waveform pattern/profile           |
+|    query                                                                    |
+|          get_rss                access helper to return resource objects    |
+|          get_power              access helper to aggregate resource power   |
+|          get_power_grp          aggregates the power of a peer/collection   |
+|    parameter                                                                |
+|          get_param              calculatesht chosen parameter               |
+|          get_params             calculatetime+series parameter              |
+|    time rollbacks                                                           |
+|          jump_back              rollback time/logs to previous state        |
+|    general                                                                  |
+|          simulation_init        generates data model / init. resources      |
+|          simulation_run         start the simulation                        |
+|    store and load                                                           |
+|          simulation_store       store the simulation results (mdata)        |
+|          simulation_load        load the simulation results into the model  |
+|    plot                                                                     |
+|          plot_cords    plots    resources by their coordinates              |
+|          plot_logs    plots     one log per given resource                  |
+|          plot_bar    plots      multiple data series (pyplot wrap)          |
+|    conversion helpers                                                       |
+|          to_kWh                 convert Ws to kWh                           |
+|          to_Ws                  convert kWh to Ws                           |
+|          arc_to_deg             convert radians to great circle distance    |
+|          deg_to_arc             convert the reverse                         |
+|          latlon_to_xyz          convert angluar to cartesian                |
+|          xyz_to_latlon          convert reverse                             |
+|          gen_coords             generate random coordinate batch            |
+|          center_point           calculate median center of point cloud      |
++-----------------------------------------------------------------------------+
+```
 
 
 # Install
@@ -104,7 +143,7 @@ The following examples use common abbreviations:
 | E_k10:20       | energy sum over 10 kspan from k [10;19]         |
 
 
-# Sign convention
+# Sign-convention
 
 The sign convention for flow is uniform throughout the system. The default units are watt, seconds or wattseconds (if not stated otherwise).
 
@@ -113,7 +152,7 @@ The sign convention for flow is uniform throughout the system. The default units
 The figure indicates the sign for the two flow directions and stays the same regardless of external or internal flow. Energy flow into the system is counted positive and energy flow reducing the energy amount is counted negative. Loss is always negative, since it reduces the system’s energy.
 
 
-# Time model
+# Time-model
 
 The simulation time is discrete and progresses in `K` steps at a `kclock` step size, which multiplied results in `K · kclock `simulated time. The integer counter k ∈ [0; K − 1] has the current time and is used in formulas to indicate the time at k ktime. The float `kclock` stores the seconds (or any other unit m/h/d) to connect the simulation time to clock time. Increasing it reduces the time resolution, which is described in the figure.
 
@@ -122,7 +161,7 @@ The simulation time is discrete and progresses in `K` steps at a `kclock` step s
 The values `K` and `kclock` are to be set before calling `simulation_init`.
 
 
-# Resource models
+# Resource-models
 
 The resources form the basic building block of the community and can be aggregated  into sets to query for common parameters, either after or during simulation control. 
 
