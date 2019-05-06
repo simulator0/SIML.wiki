@@ -105,6 +105,7 @@ The following examples use common abbreviations:
 The sign convention for flow is uniform throughout the system. The default units are watt, seconds or wattseconds (if not stated otherwise).
 
 ![sign_conv](https://github.com/simulator0/SIML/blob/master/wiki_images/sign_conv.png)
+<img src="https://github.com/simulator0/SIML/blob/master/wiki_images/sign_conv.png" alt="drawing" width="100"/>
 
 The figure indicates the sign for the two flow directions and stays the same regardless of external or internal flow. Energy flow into the system is counted positive and energy flow reducing the energy amount is counted negative. Loss is always negative, since it reduces the system’s energy.
 
