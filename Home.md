@@ -174,17 +174,16 @@ Inverter(r=3, ct='inv', cord1=50, cord2=60, P_nom=3500, CC=popt)
          |unique resource index               
 ```
 
-** 
+** The value `tmp` is the percentage [0;1] to reduce the SOC by each time step. You can calculate it empirically by `tmp = 1-(95/100)**(1/(K))` (e.g. 5% self-discharge over the simulated time K*kclock) and verify it by 
 ```Python
-#The value `tmp` is the percentage [0;1] to reduce the SOC by each time step. You can calculate it empirically by `tmp = 1-(95/100)**(1/(K))` (e.g. 5% self-discharge over the simulated time K*kclock) and verify it by 
 soc = -10 #kWh
 for k in range(K):
     soc = soc * (1 - tmp)
 ```
+---
 
-*** 
+***  Three parameters curve-fit directly from the efficiency values of your inverter by. The efficiency curve looks like depicted in the figure below.
 ```Python
-#Three parameters curve-fit directly from the efficiency values of your inverter by:
 def func(x, a, b, c):
     return a*x / (b-x) + c*x
 xdata = np.array([0, 10, 100, 1000, 2000, 5000, 1e4])
@@ -192,10 +191,10 @@ ydata = np.array([0, 0.1, 0.45, 0.97, 0.94, 0.92, 0.8])
 popt, pcov = curve_fit(func, xdata, ydata) 
 #results in: popt = np.array([-1.09363625e+00, -1.34235172e+02, -2.83214366e-05])
 ```
-The efficiency curve looks like:
 
 <img src="https://github.com/simulator0/SIML/blob/master/wiki_images/inv_c.png" alt="inv_c" width="100%"/>
 		
+
 ## Building a new model
 
 Inherit the base class `Resource` and add the custom functionality to the `step` method (or call methods from there). If the resource is prosuming power set the log noting the power in/outflow by the index `log_index_P`, according tot he position in `log_titles`. If not, set it to `None`. 
