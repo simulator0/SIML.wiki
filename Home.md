@@ -151,11 +151,6 @@ Control(r=0, ct='ctrl', cord1=0, cord2=510)
       # |        |resource category this time control alias 'ctrl'            
       # |resource identifier, arbitrary int (but unique across R)    
 
-    'hh_inv': [Inverter(r=3,ct='inv',P_nom=1000, CC=popt, nom_cap=3)],
-
-    'hh_es': [Battery(r=4,ct='es',E_soc=-to_Ws(4), E_soc_max=-to_Ws(5), P_ch_const=-4500,P_dch_const=5000, loss=10, loss_pct=False, eff_rt=0.95), ],
-})
-
 Battery(r=2, ct='es', cord1=x, cord2=y,\
        #         |resource category of type battery
            pivot_soc_dch=0.1,\
