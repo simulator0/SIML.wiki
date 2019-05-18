@@ -151,7 +151,12 @@ Control(r=0, ct='ctrl', cord1=0, cord2=510)
       # |        |resource category this time control alias 'ctrl'            
       # |resource identifier, arbitrary int (but unique across R)    
 
-BatteryRPL(r=2, ct='es', cord1=x, cord2=y,\
+    'hh_inv': [Inverter(r=3,ct='inv',P_nom=1000, CC=popt, nom_cap=3)],
+
+    'hh_es': [Battery(r=4,ct='es',E_soc=-to_Ws(4), E_soc_max=-to_Ws(5), P_ch_const=-4500,P_dch_const=5000, loss=10, loss_pct=False, eff_rt=0.95), ],
+})
+
+Battery(r=2, ct='es', cord1=x, cord2=y,\
        #         |resource category of type battery
            pivot_soc_dch=0.1,\
        #    |if the SOC undercuts 10% of maximum capacity, the battery refuses discharge.
@@ -160,13 +165,15 @@ BatteryRPL(r=2, ct='es', cord1=x, cord2=y,\
            E_soc=piv*E_soc_max, E_soc_max=E_soc_max*(1-piv),\
        #    |initial SOC         |capacity maximum
 
-           P_ch_const=ch, P_dch_const=dch, pct_dch_idle=tmp, eff_rt=0.95)
-       #    |                |                |                    |round-trip efficiency
-       #    |                |                |percent self-discharge per kclock on idle**
+           P_ch_const=ch, P_dch_const=dch, loss=tmp, loss_pct=False, eff_rt=0.95)
+       #    |                |                |      |              |round-trip efficiency
+       #    |                |                |      |const (False) or pct. idle losses
+       #    |                |                |idle loss in percent or constant**
        #    |                |maximum discharge power
        #    |maximum charging power
 
-Inverter(r=3, ct='inv', cord1=50, cord2=60, P_nom=3500, CC=popt)
+Inverter(r=3, ct='inv', cord1=50, cord2=60, P_nom=3500, CC=popt, nom_cap=2)
+	  #  |    |           |          |        |           |      |limit inflow at 2*P_nom 
       #  |    |           |x         |y       |           |efficiency curve parameters***
       #  |    |                               |optional nominal inverter efficiency     
       #  |    |                               |if enforced the inverter throws if higher 
@@ -174,15 +181,9 @@ Inverter(r=3, ct='inv', cord1=50, cord2=60, P_nom=3500, CC=popt)
       #  |unique resource index               
 ```
 
-** The value `tmp` is the percentage [0;1] to reduce the SOC by each time step. You can calculate it empirically by `tmp = 1-(95/100)**(1/(K))` (e.g. 5% self-discharge over the simulated time K*kclock) and verify it by 
-```Python
-soc = -10 #kWh
-for k in range(K):
-    soc = soc * (1 - tmp)
-```
----
+**  The constructor signature has the doc. The battery supports constant discharge interpreting `tmp` as [W] on `loss_pct=False`. When set to `loss_pct=True` the value `tmp` is the percentage of capacity lost over the simulated time. The value to add idle losses on low charge/discharge powers is supported on hardcoded `pivot_P_idle` in [W]. 
 
-***  The three parameters can be curve-fit directly from the efficiency values of your inverter by. The efficiency curve looks like depicted in the figure below.
+***  The three parameters can be curve-fit directly from the efficiency values of your inverter by. The efficiency curve looks like depicted in the figure below. The inverter supports the inverse calculation to get the inflow for the desired outflow (non-trivial since non-linear curve), if `by_out` flag is set. 
 ```Python
 def func(x, a, b, c):
     return a*x / (b-x) + c*x
