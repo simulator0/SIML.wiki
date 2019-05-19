@@ -17,7 +17,7 @@ The core simulator consists of 300 lines python incorporating the base class to 
 |          sample_recs            generate rectangular pattern/profile        |
 |          sample_sinus           generate waveform pattern/profile           |
 |    query                                                                    |
-|          get_rss                access helper to return resource objects    |
+|          get_rss(_r)            access helper to return resource objects    |
 |          get_power              access helper to aggregate resource power   |
 |          get_power_grp          aggregates the power of a peer/collection   |
 |    parameter                                                                |
@@ -176,9 +176,9 @@ Inverter(r=3, ct='inv', cord1=50, cord2=60, P_nom=3500, CC=popt, nom_cap=2)
       #  |unique resource index               
 ```
 
-**  The constructor signature has the doc. The battery supports constant discharge interpreting `tmp` as [W] on `loss_pct=False`. When set to `loss_pct=True` the value `tmp` is the percentage of capacity lost over the simulated time. The value to add idle losses on low charge/discharge powers is supported on hardcoded `pivot_P_idle` in [W]. 
+**  The constructor signature has the doc. The battery supports constant discharge interpreting `tmp` as [W] on `loss_pct=False`. When set to `loss_pct=True` the value `tmp` is the percentage of capacity lost over the simulated time. The battery supports idle losses on low charge/discharge powers, added when undercutting the hardcoded value `pivot_P_idle` in [W].    
 
-***  The three parameters can be curve-fit directly from the efficiency values of your inverter by. The efficiency curve looks like depicted in the figure below. The inverter supports the inverse calculation to get the inflow for the desired outflow (non-trivial since non-linear curve), if `by_out` flag is set. 
+***  The three parameters can be curve-fit directly from the efficiency values of your inverter by. The efficiency curve looks like depicted in the figure below. The inverter supports the inverse calculation to get the inflow for the desired outflow (non-trivial since non-linear curve), if `by_out` flag is set, when setting the power flow with `set_P`.
 ```Python
 def func(x, a, b, c):
     return a*x / (b-x) + c*x
@@ -227,7 +227,21 @@ One household self-charges his battery to achieve maximum self-consumption on it
 	+--------------------+
 ```
 
-## Scenario 3
+ ### Scenario3: 
+
+Battery array discharges always the max soc battery to cover the exact load (reverse inverter calculation). When the array depletes the DCGRID starts to feed in:
+```
+	+------------------------+
+	|                        |
+	|   +----------+INV+--+  |
+	| DCGRID  ES|         |  |
+	|         ES|         +  |
+	|         ES+         LD |
+	|                        |
+	+------------------------+
+```
+
+## Scenario 4
 
 Two photovoltaic-installed households have read the benefits of complementing residual energy profiles. They agree to share the photovoltaic output and hope to be self-sufficient on just one battery shared for collective use over the grid. They try to balance out supply and demand for maximum SSR and SCR. Layout:
 ```
